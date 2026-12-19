@@ -1,5 +1,6 @@
 # Publishes to the Macro Deck Creator Portal. Runs when you publish a GitHub release (tag vX.Y.Z);
-# the build then shows up under Builds in the portal. No secrets needed.
+# the build then shows up under Builds in the portal. It also builds, tests and smoke-tests the
+# plugin, so no separate CI workflow is needed. No secrets needed.
 name: Release
 
 on:
@@ -13,12 +14,13 @@ jobs:
   publish:
     uses: Macro-Deck-App/GitHub-Actions/.github/workflows/publish-plugin.yml@v1
     permissions:
-      contents: read
+      contents: write # upload-artifact attaches the package to the GitHub release
       id-token: write
     with:
       version: ${{ github.event.release.tag_name || github.ref_name }}
       source: src/AudioSwitcher
       changelog: ${{ github.event.release.body }}
-      run-tests: false
       # Pin a released CLI: the default packed with a 3.0.0 beta, which the portal refuses.
       cli-version: 3.0.0
+      # Attach the signed package to the GitHub release as well.
+      upload-artifact: true

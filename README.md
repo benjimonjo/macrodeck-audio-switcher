@@ -43,7 +43,7 @@ To add the tile, edit a profile, add a widget, and search for **Audio devices**.
 
 ## Releasing
 
-Every push builds and validates the plugin (`.github/workflows/build.yml`). To publish to the Macro Deck Store, create a GitHub release; `.github/workflows/release.yml` sends that build to the Creator Portal:
+To publish to the Macro Deck Store, create a GitHub release. `.github/workflows/release.yml` builds, tests and smoke-tests the plugin, sends the build to the Creator Portal, and attaches the package to the GitHub release:
 
 ```bash
 gh release create v1.1.0 --title "1.1.0" --notes "- What changed"
